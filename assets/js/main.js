@@ -1,364 +1,214 @@
-/* =========================================================
-   PORTFOLIO OGAH SÉVÉRIN
-   SEO • WORDPRESS • PERFORMANCE
-========================================================= */
+/* =====================================================
+   PORTFOLIO
+   SEO / GEO — AUTOMATISATION & IA
+===================================================== */
 
-document.documentElement.classList.add('js-ready');
+(() => {
+  'use strict';
 
+  const header = document.querySelector('[data-header]');
+  const burger = document.querySelector('[data-burger]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
 
-/* =========================================================
-   ELEMENTS
-========================================================= */
-
-const header = document.querySelector('[data-header]');
-const burger = document.querySelector('[data-burger]');
-const mobileNav = document.querySelector('[data-mobile-nav]');
-
-
-/* =========================================================
-   HEADER AU SCROLL
-========================================================= */
-
-function updateHeader(){
-
-  if(!header) return;
-
-  header.classList.toggle(
-    'is-scrolled',
-    window.scrollY > 24
-  );
-
-}
-
-updateHeader();
-
-window.addEventListener(
-  'scroll',
-  updateHeader,
-  { passive:true }
-);
-
-
-/* =========================================================
-   MENU MOBILE
-========================================================= */
-
-function closeMobileMenu(){
-
-  if(!burger || !mobileNav) return;
-
-  burger.setAttribute(
-    'aria-expanded',
-    'false'
-  );
-
-  burger.setAttribute(
-    'aria-label',
-    'Ouvrir le menu'
-  );
-
-  mobileNav.classList.remove(
-    'is-open'
-  );
-
-  document.body.classList.remove(
-    'menu-open'
-  );
-
-}
-
-
-function openMobileMenu(){
-
-  if(!burger || !mobileNav) return;
-
-  burger.setAttribute(
-    'aria-expanded',
-    'true'
-  );
-
-  burger.setAttribute(
-    'aria-label',
-    'Fermer le menu'
-  );
-
-  mobileNav.classList.add(
-    'is-open'
-  );
-
-  document.body.classList.add(
-    'menu-open'
-  );
-
-}
-
-
-burger?.addEventListener(
-  'click',
-  () => {
-
-    const isOpen =
-      burger.getAttribute('aria-expanded') === 'true';
-
-    isOpen
-      ? closeMobileMenu()
-      : openMobileMenu();
-
-  }
-);
-
-
-mobileNav
-  ?.querySelectorAll('a')
-  .forEach((link) => {
-
-    link.addEventListener(
-      'click',
-      closeMobileMenu
-    );
-
-  });
-
-
-window.addEventListener(
-  'resize',
-  () => {
-
-    if(window.innerWidth >= 980){
-      closeMobileMenu();
-    }
-
-  }
-);
-
-
-/* =========================================================
-   REVEAL AU SCROLL
-========================================================= */
-
-const revealItems =
-  document.querySelectorAll('.reveal');
-
-
-const prefersReducedMotion =
-  window.matchMedia(
+  const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
+  /* HEADER */
 
-if(prefersReducedMotion){
+  function updateHeader() {
+    header?.classList.toggle(
+      'is-scrolled',
+      window.scrollY > 24
+    );
+  }
 
-  revealItems.forEach((item) => {
-    item.classList.add('is-visible');
+  updateHeader();
+
+  window.addEventListener('scroll', updateHeader, {
+    passive: true
   });
 
-}else{
+  /* MENU MOBILE */
 
-  const revealObserver =
-    new IntersectionObserver(
+  function setMobileMenu(open) {
+    if (!burger || !mobileNav) return;
 
+    burger.setAttribute('aria-expanded', String(open));
+
+    burger.setAttribute(
+      'aria-label',
+      open ? 'Fermer le menu' : 'Ouvrir le menu'
+    );
+
+    mobileNav.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+  }
+
+  burger?.addEventListener('click', () => {
+    setMobileMenu(
+      burger.getAttribute('aria-expanded') !== 'true'
+    );
+  });
+
+  mobileNav?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      setMobileMenu(false);
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 980) {
+      setMobileMenu(false);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const wasOpen =
+        burger?.getAttribute('aria-expanded') === 'true';
+
+      setMobileMenu(false);
+
+      if (wasOpen) burger?.focus();
+    }
+  });
+
+  /* ANIMATION DES VISUELS */
+
+  const images = document.querySelectorAll(
+    '.workflow-shot img, ' +
+    '.automation-card__visual img, ' +
+    '.project-showcase__media img'
+  );
+
+  images.forEach((image, index) => {
+    image.dataset.motionImage =
+      index % 2 === 0 ? 'left' : 'right';
+  });
+
+  /* APPARITION AU SCROLL */
+
+  const revealItems = document.querySelectorAll(
+    '.reveal, [data-motion-image]'
+  );
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+
+    revealItems.forEach(item => {
+      item.classList.add('is-visible');
+    });
+
+  } else {
+
+    const revealObserver = new IntersectionObserver(
       (entries, observer) => {
 
-        entries.forEach((entry) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
 
-          if(!entry.isIntersecting){
-            return;
-          }
+          const element = entry.target;
 
-          const delay =
-            Number(
-              entry.target.dataset.delay || 0
-            );
-
-          entry.target.style.transitionDelay =
-            `${delay}ms`;
-
-          entry.target.classList.add(
-            'is-visible'
+          const delay = Math.min(
+            240,
+            Math.max(0, Number(element.dataset.delay) || 0)
           );
 
-          observer.unobserve(
-            entry.target
-          );
+          element.style.transitionDelay = `${delay}ms`;
 
+          element.classList.add('is-visible');
+
+          observer.unobserve(element);
         });
 
       },
-
       {
-        threshold:0.14,
-        rootMargin:'0px 0px -35px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
       }
-
     );
 
+    document.documentElement.classList.add('js-ready');
 
-  revealItems.forEach((item) => {
-    revealObserver.observe(item);
-  });
+    revealItems.forEach(item => {
+      revealObserver.observe(item);
+    });
 
-}
-
-
-/* =========================================================
-   COMPTEURS SEO
-========================================================= */
-
-const counters =
-  document.querySelectorAll('[data-counter]');
-
-
-function animateCounter(element){
-
-  const target =
-    Number(
-      element.dataset.counter
-    );
-
-  if(
-    !Number.isFinite(target) ||
-    element.dataset.animated === 'true'
-  ){
-    return;
   }
 
+  /* COMPTEURS SEO */
 
-  element.dataset.animated = 'true';
+  const counters = document.querySelectorAll('[data-counter]');
 
+  function animateCounter(element) {
 
-  const duration = 1100;
+    const target = Number(element.dataset.counter);
 
-  const startTime =
-    performance.now();
+    if (
+      !Number.isFinite(target) ||
+      element.dataset.animated === 'true'
+    ) return;
 
+    element.dataset.animated = 'true';
 
-  function update(currentTime){
+    const duration = 1100;
+    const start = performance.now();
 
-    const elapsed =
-      currentTime - startTime;
+    function update(now) {
 
-    const progress =
-      Math.min(
-        elapsed / duration,
+      const progress = Math.min(
+        (now - start) / duration,
         1
       );
 
+      const eased = 1 - Math.pow(1 - progress, 3);
 
-    const eased =
-      1 - Math.pow(
-        1 - progress,
-        3
-      );
+      element.textContent = Math.round(target * eased);
 
-
-    const currentValue =
-      Math.round(
-        target * eased
-      );
-
-
-    element.textContent =
-      currentValue;
-
-
-    if(progress < 1){
-
-      requestAnimationFrame(
-        update
-      );
-
-    }else{
-
-      element.textContent =
-        target;
-
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        element.textContent = target;
+      }
     }
 
+    requestAnimationFrame(update);
   }
 
+  if (
+    counters.length &&
+    !reducedMotion &&
+    'IntersectionObserver' in window
+  ) {
 
-  requestAnimationFrame(
-    update
-  );
-
-}
-
-
-if(
-  counters.length &&
-  !prefersReducedMotion
-){
-
-  const counterObserver =
-    new IntersectionObserver(
-
+    const counterObserver = new IntersectionObserver(
       (entries, observer) => {
 
-        entries.forEach((entry) => {
+        entries.forEach(entry => {
 
-          if(!entry.isIntersecting){
-            return;
-          }
+          if (!entry.isIntersecting) return;
 
-          animateCounter(
-            entry.target
-          );
-
-          observer.unobserve(
-            entry.target
-          );
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
 
         });
 
       },
-
-      {
-        threshold:0.65
-      }
-
+      { threshold: 0.4 }
     );
 
-
-  counters.forEach((counter) => {
-
-    counter.textContent = '0';
-
-    counterObserver.observe(
-      counter
-    );
-
-  });
-
-}
-
-
-/* =========================================================
-   FERMETURE MENU AVEC ECHAP
-========================================================= */
-
-document.addEventListener(
-  'keydown',
-  (event) => {
-
-    if(event.key === 'Escape'){
-      closeMobileMenu();
-    }
+    counters.forEach(counter => {
+      counterObserver.observe(counter);
+    });
 
   }
-);
 
+  /* ANNÉE DU FOOTER */
 
-/* =========================================================
-   ANNEE FOOTER
-========================================================= */
+  const year = document.getElementById('year');
 
-const year =
-  document.getElementById('year');
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
-
-if(year){
-
-  year.textContent =
-    new Date().getFullYear();
-
-}
+})();
