@@ -1,0 +1,172 @@
+/* =====================================================
+   PORTFOLIO — ANIMATIONS & LISIBILITÉ
+   Mobile First — Sans dépendance externe
+===================================================== */
+
+main p {
+  text-align: left !important;
+  hyphens: none;
+  word-spacing: normal;
+}
+
+/* Apparition progressive */
+
+.js-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+
+  transition:
+    opacity .7s ease,
+    transform .85s cubic-bezier(.22, 1, .36, 1);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Apparition des visuels */
+
+.workflow-shot,
+.automation-card__visual,
+.project-showcase__media {
+  overflow: hidden;
+}
+
+.js-ready [data-motion-image] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(1.045);
+
+  transition:
+    opacity .8s ease,
+    transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.js-ready [data-motion-image].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cartes de projets */
+
+.automation-card,
+.expertise-card,
+.result-card,
+.seo-method-card,
+.auto-info {
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.automation-card__visual img,
+.project-showcase__media img {
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Mise en valeur des liens du header */
+
+.desktop-nav a:is(
+  [href="#seo"],
+  [href="#automatisation"],
+  [href="#web"],
+  [href="./seo.html"],
+  [href="./automatisation.html"],
+  [href="./developpement-web.html"]
+) {
+  animation: portfolio-nav-pulse 5s ease-in-out 5s 3;
+}
+
+.desktop-nav a:is(
+  [href="#automatisation"],
+  [href="./automatisation.html"]
+) {
+  animation-delay: 5.3s;
+}
+
+@keyframes portfolio-nav-pulse {
+  0%, 80%, 100% {
+    text-shadow: none;
+  }
+
+  90% {
+    text-shadow:
+      0 0 8px rgba(200, 162, 103, .65),
+      0 0 16px rgba(200, 162, 103, .35);
+  }
+}
+
+/* Boutons principaux */
+
+.hero__actions .btn {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background-color .3s ease;
+}
+
+/* Desktop */
+
+@media (min-width: 980px) {
+
+  .js-ready [data-motion-image="left"] {
+    transform: translate3d(-38px, 0, 0) scale(1.045);
+  }
+
+  .js-ready [data-motion-image="right"] {
+    transform: translate3d(38px, 0, 0) scale(1.045);
+  }
+
+  .js-ready [data-motion-image].is-visible {
+    transform: none;
+  }
+}
+
+/* Interactions avec souris uniquement */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .js-ready .automation-card.is-visible:hover,
+  .js-ready .expertise-card.is-visible:hover,
+  .js-ready .result-card.is-visible:hover,
+  .js-ready .auto-info.is-visible:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .12);
+  }
+
+  .automation-card:hover .automation-card__visual img,
+  .project-showcase:hover .project-showcase__media img {
+    transform: scale(1.035);
+  }
+
+  .hero__actions .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(200, 162, 103, .15);
+  }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .js-ready .reveal,
+  .js-ready [data-motion-image] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .desktop-nav a {
+    animation: none !important;
+  }
+
+  .hero__actions .btn,
+  .automation-card,
+  .expertise-card,
+  .result-card,
+  .auto-info {
+    transition: none;
+  }
+}
