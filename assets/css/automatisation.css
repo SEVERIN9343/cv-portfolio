@@ -434,6 +434,25 @@
 }
 
 
+/* Galerie NEXORA — trois workflows */
+.nexora-gallery{display:grid;gap:24px;margin-top:48px;min-width:0;overflow:hidden;}
+.nexora-gallery .nexora-workflow{margin:0;display:grid;min-width:0;border-radius:16px;background:#101010;border:1px solid rgba(200,162,103,.32);}
+.nexora-gallery .nexora-workflow figcaption{padding:24px;color:#deded9;border:0;align-self:center;text-align:left;}
+.nexora-workflow__number{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.12em;}
+.nexora-workflow h3{color:#f7f7f4;font-size:clamp(22px,3vw,32px);line-height:1.15;margin:12px 0;}
+.nexora-workflow p{font-size:14px;line-height:1.7;text-align:left;}
+.nexora-workflow__image{position:relative;display:block;min-width:0;overflow:hidden;background:#171717;padding:10px;}
+.nexora-workflow__image img{display:block;width:100%;height:auto;transition:transform .45s ease;}
+.nexora-workflow__zoom{position:absolute;right:16px;bottom:16px;padding:8px 12px;border-radius:6px;background:#080808;color:#e6c58e;font-size:12px;border:1px solid #c8a267;}
+.nexora-workflow__image:focus-visible{outline:2px solid #c8a267;outline-offset:-3px;}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.nexora-workflow__image:hover img{transform:scale(1.025);}}
+@media(min-width:980px){.nexora-gallery{gap:32px;margin-top:65px;}.nexora-gallery .nexora-workflow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);}.nexora-gallery .nexora-workflow:nth-child(even){grid-template-columns:minmax(0,2fr) minmax(0,1fr);}.nexora-workflow:nth-child(even) figcaption{order:2;}.nexora-workflow figcaption{padding:32px;}}
+.nexora-lightbox{position:fixed;inset:0;margin:auto;width:min(96vw,1500px);max-width:96vw;max-height:94vh;overflow:auto;padding:48px 12px 12px;background:#101010;color:#fff;border:1px solid #c8a267;border-radius:12px;}
+.nexora-lightbox::backdrop{background:rgba(0,0,0,.88);}
+.nexora-lightbox img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;}
+.nexora-lightbox p{text-align:center;margin:12px 0 0;}
+.nexora-lightbox__close{position:absolute;top:8px;right:12px;background:#c8a267;color:#080808;border:0;border-radius:6px;width:34px;height:34px;font-size:24px;cursor:pointer;}
+
 /* =========================================================
    BLOCS OBJECTIF / LOGIQUE / CONTRÔLE
    ========================================================= */
