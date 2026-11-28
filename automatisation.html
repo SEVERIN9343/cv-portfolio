@@ -149,10 +149,30 @@
 </div>
 </div>
 <!-- CAPTURE DU WORKFLOW -->
-<figure class="workflow-shot workflow-shot--light reveal">
-<img alt="Architecture NEXORA RAG Assistant" decoding="async" height="810" loading="lazy" src="./assets/images/nexora-rag-assistant.webp" width="1440"/>
-<figcaption>Architecture documentaire : indexation, recherche vectorielle et interface.</figcaption>
-</figure>
+<div class="nexora-gallery" aria-label="Les trois workflows NEXORA">
+  <figure class="workflow-shot workflow-shot--light reveal nexora-workflow">
+    <figcaption><span class="nexora-workflow__number">WORKFLOW 01</span><h3>Indexation documentaire</h3><p>Préparation des documents, embeddings et stockage vectoriel.</p></figcaption>
+    <a class="nexora-workflow__image" href="./assets/images/01-indexation-rag.JPG" target="_blank" rel="noopener" data-workflow-zoom aria-label="Agrandir : Indexation documentaire">
+      <img src="./assets/images/01-indexation-rag.JPG" alt="Capture n8n : Indexation documentaire" loading="lazy" decoding="async">
+      <span class="nexora-workflow__zoom">Agrandir ↗</span>
+    </a>
+  </figure>
+  <figure class="workflow-shot workflow-shot--light reveal nexora-workflow">
+    <figcaption><span class="nexora-workflow__number">WORKFLOW 02</span><h3>Moteur RAG</h3><p>Recherche vectorielle avec Qdrant et génération de réponses avec OpenAI.</p></figcaption>
+    <a class="nexora-workflow__image" href="./assets/images/02-moteur-rag.JPG" target="_blank" rel="noopener" data-workflow-zoom aria-label="Agrandir : Moteur RAG">
+      <img src="./assets/images/02-moteur-rag.JPG" alt="Capture n8n : Moteur RAG" loading="lazy" decoding="async">
+      <span class="nexora-workflow__zoom">Agrandir ↗</span>
+    </a>
+  </figure>
+  <figure class="workflow-shot workflow-shot--light reveal nexora-workflow">
+    <figcaption><span class="nexora-workflow__number">WORKFLOW 03</span><h3>Interface de discussion</h3><p>Interface utilisateur et orchestration des demandes documentaires.</p></figcaption>
+    <a class="nexora-workflow__image" href="./assets/images/03-interface-discussion.JPG" target="_blank" rel="noopener" data-workflow-zoom aria-label="Agrandir : Interface de discussion">
+      <img src="./assets/images/03-interface-discussion.JPG" alt="Capture n8n : Interface de discussion" loading="lazy" decoding="async">
+      <span class="nexora-workflow__zoom">Agrandir ↗</span>
+    </a>
+  </figure>
+</div>
+<dialog class="nexora-lightbox" aria-label="Aperçu du workflow"><button type="button" class="nexora-lightbox__close" aria-label="Fermer l’aperçu">×</button><img alt=""><p></p></dialog>
 <!-- POINTS CLÉS -->
 <div class="auto-project__content">
 <article class="auto-info reveal">
