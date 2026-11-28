@@ -17,3 +17,30 @@ if('IntersectionObserver' in window&&!motion.matches){
  motion.addEventListener?.('change',e=>{if(e.matches){observer.disconnect();co.disconnect();reveals.forEach(el=>el.classList.add('is-visible'));counters.forEach(el=>{if(Number.isFinite(Number(el.dataset.counter)))el.textContent=el.dataset.counter;});}});
 }
 const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+
+/* Agrandissement accessible des captures NEXORA */
+const workflowDialog = document.querySelector('.nexora-lightbox');
+if (workflowDialog && typeof workflowDialog.showModal === 'function') {
+  let previousLink;
+  document.querySelectorAll('[data-workflow-zoom]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      previousLink = link;
+      const source = link.querySelector('img');
+      const image = workflowDialog.querySelector('img');
+      image.src = link.href;
+      image.alt = source.alt;
+      workflowDialog.querySelector('p').textContent = source.alt;
+      workflowDialog.showModal();
+    });
+  });
+  workflowDialog.querySelector('button').addEventListener('click', () => workflowDialog.close());
+  workflowDialog.addEventListener('click', event => {
+    if (event.target === workflowDialog) {
+      const r = workflowDialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) workflowDialog.close();
+    }
+  });
+  workflowDialog.addEventListener('close', () => previousLink?.focus());
+}
