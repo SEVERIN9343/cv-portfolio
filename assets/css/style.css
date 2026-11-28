@@ -158,8 +158,8 @@ h4{
 p{
   margin:0;
 
-  text-align:justify;
-  text-justify:inter-word;
+  text-align:left;
+  
 
   hyphens:none;
   -webkit-hyphens:none;
@@ -1768,32 +1768,21 @@ p{
    ANIMATIONS
 ===================================================== */
 
-.js-ready .reveal{
-  opacity:0;
-
-  transform:translateY(25px);
-
-  filter:blur(2px);
-
-  transition:
-    opacity .78s var(--ease),
-    transform .78s var(--ease),
-    filter .78s ease;
-
-  will-change:
-    opacity,
-    transform;
+/* Reveal: visible without JavaScript, no permanent compositor layers. */
+.js-ready .reveal:not(.is-visible){opacity:0;transform:translate3d(var(--reveal-x,0px),var(--reveal-y,22px),0);}
+.js-ready .reveal{transition:opacity .65s var(--ease),transform .75s var(--ease);}
+.js-ready .reveal.is-visible{opacity:1;transform:none;}
+@media(prefers-reduced-motion:no-preference){
+.desktop-nav a[href$="seo.html"],.desktop-nav a[href$="automatisation.html"]{animation:nav-glow 5s ease-in-out infinite;}
+.hero__actions .btn{transition:transform .25s ease,box-shadow .25s ease;}
+.hero__actions .btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(200,162,103,.18);}
+@keyframes nav-glow{0%,82%,100%{text-shadow:none;}91%{text-shadow:0 0 13px #c8a267;color:#ddbd86;}}
 }
-
-.js-ready .reveal.is-visible{
-  opacity:1;
-
-  transform:none;
-
-  filter:blur(0);
-}
-
-
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px;}
+.hero__signature-items a{display:grid;gap:5px;padding:10px 0;}
+.hero__signature-items small{color:var(--muted);font-size:12px;}
+.hero__signature-items a:hover strong{color:var(--gold);}
+.hero__signature-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));}
 /* =====================================================
    PETITS MOBILES
 ===================================================== */
@@ -1962,7 +1951,7 @@ p{
     display:flex;
     align-items:center;
 
-    gap:27px;
+    gap:clamp(12px,1.5vw,23px);
   }
 
   .desktop-nav a{
